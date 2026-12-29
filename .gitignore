@@ -8,3 +8,5 @@ node_modules/
 serviceAccount*.json
 *-adminsdk-*.json
 .DS_Store
+firebase-debug.log
+*-debug.log
