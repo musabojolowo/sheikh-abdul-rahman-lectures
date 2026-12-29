@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.firebase/
+.env
+.env.*
+.dev.vars
+*.local
+serviceAccount*.json
+*-adminsdk-*.json
+.DS_Store

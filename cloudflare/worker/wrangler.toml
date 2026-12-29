@@ -1,0 +1,16 @@
+# Cloudflare Worker configuration.
+# Replace the REPLACE_WITH_... placeholders. Do not put secrets in this file.
+name = "lectures-api"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+[vars]
+FIREBASE_PROJECT_ID = "REPLACE_WITH_FIREBASE_PROJECT_ID"
+# Comma-separated list of origins allowed to call the API.
+ALLOWED_ORIGINS = "http://localhost:8080,https://REPLACE_WITH_YOUR_SITE_DOMAIN"
+# Maximum total upload size in bytes (default 2 GiB).
+MAX_UPLOAD_BYTES = "2147483648"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "REPLACE_WITH_R2_BUCKET_NAME"

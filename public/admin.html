@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Al-gbagewiy Lectures</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Al-gbagewiy Lectures</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="visually-hidden">Menu</span>&#9776;
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="lectures.html">Lectures</a>
+        <a href="admin.html" class="admin-link" aria-current="page">Admin</a>
+        <button id="auth-button" class="btn btn-small btn-outline" type="button">Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container narrow">
+    <h1>Admin</h1>
+
+    <section id="login-section" class="card" hidden>
+      <h2>Sign in</h2>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="denied-section" class="notice notice-warning" hidden>
+      <p>Your account does not have admin access. If you should have access, ask the site owner to grant it.</p>
+      <button id="denied-signout" class="btn btn-outline" type="button">Sign out</button>
+    </section>
+
+    <section id="upload-section" class="card" hidden>
+      <div class="section-head">
+        <h2>Upload media</h2>
+        <button id="signout-button" class="btn btn-small btn-outline" type="button">Sign out</button>
+      </div>
+      <p class="muted">Large files are uploaded in parts. Keep this page open until the upload finishes.</p>
+
+      <form id="upload-form" novalidate>
+        <div class="form-group">
+          <label for="lecture-title">Lecture title</label>
+          <input id="lecture-title" name="title" type="text" maxlength="200" required>
+        </div>
+        <div class="form-group">
+          <label for="lecture-file">File (MP3, M4A, MP4, or PDF)</label>
+          <input id="lecture-file" name="file" type="file" accept="audio/mpeg,audio/mp4,video/mp4,application/pdf" required>
+        </div>
+        <div class="button-row">
+          <button id="upload-submit" class="btn btn-primary" type="submit">Start upload</button>
+          <button id="upload-cancel" class="btn btn-outline" type="button" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <div class="progress-wrap" hidden id="upload-progress-wrap">
+        <progress id="upload-progress" max="100" value="0"></progress>
+        <p id="upload-status" class="muted" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

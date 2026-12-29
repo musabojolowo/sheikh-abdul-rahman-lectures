@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "lectures": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin === true",
+      ".indexOn": ["date"],
+      "$lectureId": {
+        ".validate": "newData.hasChildren(['title', 'key']) && newData.child('title').isString() && newData.child('title').val().length > 0 && newData.child('title').val().length <= 200 && newData.child('key').isString() && newData.child('key').val().length <= 512"
+      }
+    },
+    "drafts": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true",
+      "$draftId": {
+        ".validate": "newData.hasChildren(['title', 'key']) && newData.child('title').isString() && newData.child('title').val().length > 0 && newData.child('title').val().length <= 200 && newData.child('key').isString() && newData.child('key').val().length <= 512"
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+/* Breakpoints: mobile first.
+   Base styles target small Android phones (about 360px wide).
+   760px and up: tablets and small laptops. 1024px and up: desktop. */
+
+/* Phones: collapsible navigation and touch-friendly sizes. */
+@media (max-width: 759px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--color-primary-dark);
+    padding: var(--space-2) var(--space-4) var(--space-4);
+    box-shadow: var(--shadow);
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a {
+    min-height: var(--touch-target);
+    display: flex;
+    align-items: center;
+  }
+
+  .site-nav .btn {
+    margin-top: var(--space-2);
+  }
+
+  .header-inner {
+    position: relative;
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+
+  .button-row .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Tablets and up. */
+@media (min-width: 760px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding: var(--space-8) 0 var(--space-6);
+  }
+}
+
+/* Desktop. */
+@media (min-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Respect users who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
