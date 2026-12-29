@@ -1,16 +1,21 @@
 // Public client configuration.
-// Replace every REPLACE_WITH_... value with your own project settings.
+// The Firebase Web App configuration is public by design. It identifies the
+// project but does not grant access: security is enforced by the Realtime
+// Database rules and by the admin custom claim.
 // Never put service account keys, Worker secrets, or private tokens here.
 
 export const FIREBASE_CONFIG = {
-  apiKey: "REPLACE_WITH_FIREBASE_WEB_API_KEY",
-  authDomain: "REPLACE_WITH_PROJECT_ID.firebaseapp.com",
-  databaseURL: "REPLACE_WITH_DATABASE_URL",
-  projectId: "REPLACE_WITH_PROJECT_ID",
-  appId: "REPLACE_WITH_APP_ID",
+  apiKey: "AIzaSyBi5SOrjxtCzHsJ_hWrtvWyjFFfU3wQ39o",
+  authDomain: "sheikh-abdul-rahman-lectures.firebaseapp.com",
+  databaseURL: "https://sheikh-abdul-rahman-lectures-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "sheikh-abdul-rahman-lectures",
+  storageBucket: "sheikh-abdul-rahman-lectures.firebasestorage.app",
+  messagingSenderId: "658451339946",
+  appId: "1:658451339946:web:48dcfc05a732fd72190ed3",
 };
 
 // Base URL of the Cloudflare Worker API, without a trailing slash.
+// Still a placeholder: Cloudflare is configured in a later step.
 export const UPLOAD_API_BASE = "REPLACE_WITH_WORKER_URL";
 
 export const APP_CONFIG = {
